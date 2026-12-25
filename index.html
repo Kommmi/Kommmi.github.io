@@ -311,7 +311,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
           <p class="cap">The same qubit, interacting with two others</p>
         </div>
       </div>
-      <figcaption>Left: a single isolated qubit traces a circle. Right: interacting with two others, it becomes an evolving probability cloud. <a href="#kicked-top" data-go="kicked-top">Try it</a>: change the interaction strength in a three-qubit kicked top.</figcaption>
+      <figcaption>Left: a single isolated qubit traces a circle. Right: interacting with two others, it becomes an evolving probability cloud. <a href="#kicked-top" data-go="kicked-top" data-section="s5">Try it</a>: change the interaction strength in a three-qubit kicked top.</figcaption>
     </figure>
   </div>
 
@@ -321,7 +321,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
       <li>
         <span class="title">Dynamical Complexity of Projected Ensembles: A Geometric Quantum State Approach</span>
         <span class="meta"><span class="me">K. Sah</span>, F. Anza, A. M. Jurgens, J. P. Crutchfield · arXiv:2608.09705 (2026)</span>
-        <span class="links"><a href="https://arxiv.org/abs/2608.09705">arXiv</a><a href="https://github.com/Kommmi/Qaos">Code</a><a href="#kicked-top" data-go="kicked-top">Interactive simulation</a></span>
+        <span class="links"><a href="https://arxiv.org/abs/2608.09705">arXiv</a><a href="https://github.com/Kommmi/Qaos">Code</a><a href="#kicked-top" data-go="kicked-top" data-section="s5">Interactive simulation</a></span>
       </li>
       <li>
         <span class="title">Mixing, Escape, and Transport in Stochastic Dynamical Systems</span>
@@ -353,7 +353,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
           <li>Applied the framework to the quantum kicked top, identifying how interaction strength, environment size, and finite-size parity structure affect dynamical complexity.</li>
           <li>Built reusable Python workflows for quantum evolution, ensemble construction, optimal-transport calculations, and visualization.</li>
         </ul>
-        <p class="links"><a href="https://arxiv.org/abs/2608.09705">Paper</a><a href="https://github.com/Kommmi/Qaos">Qaos code</a><a href="#kicked-top" data-go="kicked-top">Interactive simulation</a></p>
+        <p class="links"><a href="https://arxiv.org/abs/2608.09705">Paper</a><a href="https://github.com/Kommmi/Qaos">Qaos code</a><a href="#kicked-top" data-go="kicked-top" data-section="s5">Interactive simulation</a></p>
       </div>
     </div>
     <div class="thread">
@@ -395,7 +395,8 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
       <li><button type="button" data-jump="s2">What changes when it has company?</button></li>
       <li><button type="button" data-jump="s3">How does the orbit change on interaction?</button></li>
       <li><button type="button" data-jump="s4">How is the dynamical complexity quantified?</button></li>
-      <li><button type="button" data-jump="s5">Can any of this be measured on hardware?</button></li>
+      <li><button type="button" data-jump="s5">Tinker with quantum dynamics: kick the top</button></li>
+      <li><button type="button" data-jump="s6">Can any of this be measured on hardware?</button></li>
     </ol>
     <details class="box note">
       <summary>Notation</summary>
@@ -544,13 +545,19 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
         <p class="links"><a href="https://colab.research.google.com/github/Kommmi/Qaos/blob/main/02_Quantum_Optimal_Transport.ipynb">Open notebook 2 in Colab</a></p>
       </div>
     </details>
-    <p>How to read the simulation below:</p>
-    <ul class="vars">
-      <li><strong>Colours:</strong> purple is the qubit started at (θ, φ), and orange is the same qubit started from a nearby state, with θ shifted by ε.</li>
-      <li><strong>Left sphere:</strong> the two probability clouds, drawn as dots.</li>
-      <li><strong>Right sphere:</strong> the two reduced density matrices, drawn as triangles.</li>
-      <li><strong>Plot:</strong> two distances between the reference and perturbed qubit after each kick, the Wasserstein distance between the clouds and the Bures distance between the density matrices.</li>
-    </ul>
+  </div>
+
+  <div class="prose">
+    <p>Away from weak coupling, the two curves usually move in opposite directions: the Bures distance shrinks while the distance between the clouds grows. The density matrix forgets what the cloud remembers. Section 5 lets you watch this happen.</p>
+    <h3>Exploration</h3>
+    <p>Sensitivity is local and short-term. The second question is global: over a long time, how much of the sphere does the cloud visit? The state-space coverage index answers by comparing the visited region with a uniform covering of the sphere. A related question in the projected ensemble literature is whether the cloud itself becomes uniform over the sphere, including in systems with symmetries (<a href="https://arxiv.org/abs/2402.08949">Varikuti &amp; Bandyopadhyay</a>).</p>
+    <h3>What shapes complexity</h3>
+    <p>Interaction strength, environment size and parity symmetry all leave their mark. Both measures generally grow with κ. Three qubits form a half-integer spin and four an integer spin, and in the paper integer-spin systems often show more sensitivity and coverage than half-integer ones.</p>
+  </div>
+
+  <div class="prose" id="s5">
+    <p class="label">5 · Try it yourself</p>
+    <h2>Tinker with quantum dynamics: kick the top</h2>
   </div>
 
   <div class="lab" id="lab">
@@ -669,16 +676,19 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
 
   <div class="prose">
-    <p>Away from weak coupling, the two curves usually move in opposite directions: the Bures distance shrinks while the distance between the clouds grows. The density matrix forgets what the cloud remembers.</p>
+    <p>The simulator runs the three- and four-qubit kicked top with the tools of section 4: the probability cloud, the density matrix and the distance between two nearby starting states. Each control panel has a short list of experiments to try.</p>
+    <p>How to read the simulation above:</p>
+    <ul class="vars">
+      <li><strong>Colours:</strong> purple is the qubit started at (θ, φ), and orange is the same qubit started from a nearby state, with θ shifted by ε.</li>
+      <li><strong>Left sphere:</strong> the two probability clouds, drawn as dots.</li>
+      <li><strong>Right sphere:</strong> the two reduced density matrices, drawn as triangles.</li>
+      <li><strong>Plot:</strong> two distances between the reference and perturbed qubit after each kick, the Wasserstein distance between the clouds and the Bures distance between the density matrices.</li>
+    </ul>
     <p>The plot follows a single pair of starting states. Γ in the paper averages over many random perturbations, so use the notebooks for values of Γ.</p>
-    <h3>Exploration</h3>
-    <p>Sensitivity is local and short-term. The second question is global: over a long time, how much of the sphere does the cloud visit? The state-space coverage index answers by comparing the visited region with a uniform covering of the sphere. A related question in the projected ensemble literature is whether the cloud itself becomes uniform over the sphere, including in systems with symmetries (<a href="https://arxiv.org/abs/2402.08949">Varikuti &amp; Bandyopadhyay</a>).</p>
-    <h3>What shapes complexity</h3>
-    <p>Interaction strength, environment size and parity symmetry all leave their mark. Both measures generally grow with κ. Three qubits form a half-integer spin and four an integer spin, and in the paper integer-spin systems often show more sensitivity and coverage than half-integer ones.</p>
   </div>
 
-  <div class="prose" id="s5">
-    <p class="label">5 · Measurement on hardware</p>
+  <div class="prose" id="s6">
+    <p class="label">6 · Measurement on hardware</p>
     <h2>More than mathematical trickery</h2>
     <p>The geometric quantum state can be measured. Measure the environment qubits, perform tomography on the system qubit for each outcome, and repeat. Notebook 5 in Qaos implements the protocol as a quantum circuit for the kicked top. Projected ensembles have also been sampled experimentally, in a Rydberg-atom simulator (<a href="https://www.nature.com/articles/s41586-022-05442-1">Choi et al., 2023</a>).</p>
   </div>
@@ -741,7 +751,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
       <li>
         <span class="title">Dynamical Complexity of Projected Ensembles: A Geometric Quantum State Approach</span>
         <span class="meta"><span class="me">K. Sah</span>, F. Anza, A. M. Jurgens, and J. P. Crutchfield · arXiv:2608.09705 [quant-ph] (2026)</span>
-        <span class="links"><a href="https://arxiv.org/abs/2608.09705">arXiv</a><a href="https://github.com/Kommmi/Qaos">Code</a><a href="#kicked-top" data-go="kicked-top">Interactive simulation</a></span>
+        <span class="links"><a href="https://arxiv.org/abs/2608.09705">arXiv</a><a href="https://github.com/Kommmi/Qaos">Code</a><a href="#kicked-top" data-go="kicked-top" data-section="s5">Interactive simulation</a></span>
       </li>
       <li>
         <span class="title">Mixing, Escape, and Transport in Stochastic Dynamical Systems</span>
@@ -784,7 +794,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
           <li>The distinguishability measure Γ and the state-space coverage index, as functions of interaction strength, initial state, and environment size.</li>
           <li>A hybrid quantum–classical workflow for reconstructing local dynamics from Trotterized circuits.</li>
         </ul>
-        <p class="links"><a href="https://github.com/Kommmi/Qaos">GitHub</a><a href="#kicked-top" data-go="kicked-top">Interactive simulation</a></p>
+        <p class="links"><a href="https://github.com/Kommmi/Qaos">GitHub</a><a href="#kicked-top" data-go="kicked-top" data-section="s5">Interactive simulation</a></p>
       </div>
     </div>
     <div class="thread">
@@ -1169,6 +1179,7 @@ var QKT = (function () {
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-go]'); if (!a) return;
     e.preventDefault(); var name = a.getAttribute('data-go'); go(name, true);
+    var sec = a.getAttribute('data-section'); if (sec) { if (articlePager && articlePager.paged()) articlePager.show(+sec.slice(1), true); else { var se = document.getElementById(sec); if (se) se.scrollIntoView({ block: 'start' }); } }
     try { history.replaceState(null, '', '#' + name); } catch (err) {}
   });
   document.addEventListener('click', function (e) {
@@ -1181,7 +1192,7 @@ var QKT = (function () {
   /* ---------- article: one page, or section by section ---------- */
   var articlePager = (function () {
     var art = views['kicked-top']; if (!art) return null;
-    var kids = [].slice.call(art.children), pg = 0, page = 1, paged = false, N = 5;
+    var kids = [].slice.call(art.children), pg = 0, page = 1, paged = false, N = art.querySelectorAll('.toc [data-jump]').length;
     kids.forEach(function (el) { var m = /^s(\d)$/.exec(el.id || ''); if (m) pg = +m[1]; el.setAttribute('data-page', pg); });
     var tocBtns = [].slice.call(art.querySelectorAll('.toc [data-jump]')), titles = tocBtns.map(function (b) { return b.textContent; });
     var pager = document.createElement('nav'); pager.className = 'pager'; pager.setAttribute('aria-label', 'Article sections'); art.appendChild(pager);
