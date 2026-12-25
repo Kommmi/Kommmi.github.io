@@ -89,11 +89,12 @@ figure { margin: 0; display: flex; flex-direction: column; gap: 8px }
 .thread ul, .cv ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 6px }
 
 /* Simulation */
-.lab { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px }
+.lab { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px }
 .lab-spheres { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .lab-spheres .pair { gap: 20px }
 .lab-spheres canvas.sphere { width: 100%; max-width: 420px; aspect-ratio: 1; display: block; margin: 0 auto; cursor: grab; touch-action: pan-y }
-.lab-out { display: flex; flex-direction: column; gap: 16px; min-width: 0; font-family: var(--sans); font-size: 0.9rem }
+.lab-left, .lab-right { display: contents; font-family: var(--sans); font-size: 0.9rem }
+.lab-plot { grid-column: 1 / 3; grid-row: 3; border-top: 1px solid var(--line); padding-top: 14px; min-width: 0; font-family: var(--sans); font-size: 0.9rem }
 .lab-view { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .lab-view canvas.sphere { width: 100%; max-width: 460px; aspect-ratio: 1; display: block; margin: 0 auto; cursor: grab; touch-action: pan-y }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--sans); font-size: 0.8rem; color: var(--muted); justify-content: center }
@@ -101,8 +102,23 @@ figure { margin: 0; display: flex; flex-direction: column; gap: 8px }
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block }
 .dot.r { background: var(--ref) } .dot.p { background: var(--pert) }
 .dia { width: 8px; height: 8px; border: 1.5px solid var(--ink); transform: rotate(45deg); display: inline-block }
-.lab-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; font-family: var(--sans); font-size: 0.9rem }
+.lab-right .readouts { grid-column: 3; grid-row: 3; align-self: start; padding-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+fieldset.ctl-box { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); margin: 0; padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+fieldset.ctl-box legend { padding: 0 6px; margin-left: -6px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted) }
+fieldset.ctl-box .ctl-sub { margin: 0; font-size: 0.8rem; color: var(--muted) }
+details.try { font-size: 0.8rem; line-height: 1.45; color: var(--ink); background: var(--try-bg); border-left: 3px solid var(--try-line); border-radius: 0 4px 4px 0 }
+details.try > summary { cursor: pointer; list-style: none; padding: 7px 10px; color: var(--try-ink); font-weight: 600; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase }
+details.try > summary::-webkit-details-marker { display: none }
+details.try > summary::before { content: "\25B8"; display: inline-block; width: 1em }
+details.try[open] > summary::before { content: "\25BE" }
+details.try ol { margin: 0; padding: 0 10px 8px 26px; display: flex; flex-direction: column; gap: 6px }
+details.try b { color: var(--try-ink); font-weight: 600 }
+.kick-ct { margin-left: auto; font-size: 0.8rem; color: var(--muted) }
+.kick-ct b { font-family: var(--mono); font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums }
+fieldset.ctl-box .checks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px }
+.sim-status { margin: 0; font-size: 0.8rem; color: var(--accent); min-height: 1.2em }
+.sim-status:empty { display: none }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden }
 .seg label { padding: 5px 12px; cursor: pointer; color: var(--muted) }
 .seg input { position: absolute; opacity: 0; pointer-events: none }
@@ -125,7 +141,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0 }
 .readouts dt { font-size: 0.7rem; color: var(--muted); line-height: 1.25 }
 .readouts dd { margin: 0; font-family: var(--mono); font-size: 0.95rem; font-variant-numeric: tabular-nums }
 dl { margin: 0 }
-canvas.plot { width: 100%; height: 150px; display: block }
+canvas.plot { width: 100%; height: 160px; display: block }
 .plot-cap { font-size: 0.76rem; color: var(--muted); line-height: 1.4 }
 
 .eq { font-size: 1.12rem; text-align: center; padding-block: 6px; overflow-x: auto; white-space: nowrap }
@@ -171,14 +187,47 @@ canvas.plot { width: 100%; height: 150px; display: block }
 .pair > div > canvas { width: 75% !important; margin-inline: auto }
 .preview .pair > div > canvas { width: 100% !important }
 .diagram .dg { width: 80%; margin-inline: auto }
-.lab-spheres canvas.sphere { max-width: 315px }
+.lab-spheres canvas.sphere { max-width: 270px }
 .todo { color: var(--pert); font-weight: 500 }
 .duo { max-width: 620px }
 .duo canvas { width: 100%; aspect-ratio: 1; display: block; cursor: grab; touch-action: pan-y }
 details.box { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 0 16px }
 details.box summary { cursor: pointer; padding: 12px 0; font-family: var(--sans); font-weight: 500; font-size: 0.95rem; color: var(--accent) }
 details.box > div { display: flex; flex-direction: column; gap: 14px; padding-bottom: 16px; font-size: 0.96em }
+:root { --env: #3b82c4; --note-bg: #eaf3fb; --note-line: #b7d3ec; --note-ink: #1f5f96; --try-bg: #e7f5f1; --try-line: #0f7b6c; --try-ink: #0b6457 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --env: #6aaee8; --note-bg: #14222f; --note-line: #284a66; --note-ink: #8ec5f2; --try-bg: #11261f; --try-line: #4fbfa8; --try-ink: #7fd9c6 } }
+:root[data-theme="dark"] { --env: #6aaee8; --note-bg: #14222f; --note-line: #284a66; --note-ink: #8ec5f2; --try-bg: #11261f; --try-line: #4fbfa8; --try-ink: #7fd9c6 }
+details.box.note { background: var(--note-bg); border-color: var(--note-line) }
+details.box.note summary { color: var(--note-ink) }
+details.box.note summary::after { content: " · reference"; font-weight: 400; font-size: 0.82em; opacity: 0.8 }
+.ntab-wrap { overflow-x: auto }
+table.ntab { width: 100%; table-layout: fixed; border-collapse: collapse; font-family: var(--sans); font-size: 0.88rem }
+table.ntab caption { text-align: left; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--note-ink); padding: 10px 0 6px }
+table.ntab td { padding: 6px 10px 6px 0; border-top: 1px solid var(--note-line); vertical-align: top }
+table.ntab td:first-child { font-family: var(--serif); font-size: 1rem; padding-right: 14px; width: 30%; color: var(--ink) }
+@media (max-width: 600px) { table.ntab td:first-child { width: 44% } }
+.setup { display: block; width: 100%; max-width: 340px; height: auto; margin: 4px auto 0 }
+.setup .edge { stroke: var(--muted); stroke-width: 2 }
+.setup .s { fill: var(--ref) }
+.setup .e { fill: var(--env) }
+.setup .nl { font-family: var(--serif); font-style: italic; font-size: 22px; fill: var(--bg); text-anchor: middle; dominant-baseline: central }
+.setup .rot { fill: none; stroke: var(--ink); stroke-width: 1.5 }
+.setup .ah { fill: var(--ink) }
+.setup .lbl { font-family: var(--serif); font-size: 16px; fill: var(--ink); text-anchor: middle }
+.setup .lbl i { font-style: italic }
 main [id^="s"] { scroll-margin-top: 16px }
+.read-mode { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--sans); font-size: 0.85rem; color: var(--muted) }
+.paged > .off { display: none !important }
+.paged .toc button[aria-current] { color: var(--accent); font-weight: 600 }
+.pager { max-width: 792px; width: 100%; margin: 8px auto 0; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 12px; font-family: var(--sans) }
+.pager:empty { display: none }
+.pager button { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; cursor: pointer; max-width: 100% }
+.pager button:hover { border-color: var(--accent) }
+.pager button small { font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); font-weight: 600 }
+.pager button span { font-size: 0.9rem }
+.pager .next { justify-self: end; text-align: right; align-items: flex-end }
+.pager .pos { align-self: center; font-size: 0.8rem; color: var(--muted); white-space: nowrap }
+@media (max-width: 600px) { .pager { grid-template-columns: 1fr 1fr } .pager .pos { grid-column: 1 / -1; grid-row: 1; text-align: center } }
 .tryit { font-family: var(--sans); font-size: 0.9rem; border-left: 2px solid var(--accent); padding-left: 12px; color: var(--muted) }
 
 .cv { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 36px; padding-block: 22px; border-top: 1px solid var(--line) }
@@ -195,6 +244,25 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
   .lab { padding: 14px }
   .lab-spheres .pair { grid-template-columns: minmax(0, 1fr) }
   .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .lab { grid-template-columns: minmax(0, 1fr) }
+  .lab-plot, .lab-right .readouts { grid-column: auto; grid-row: auto }
+  .lab-plot { border-top: 0; padding-top: 0 }
+}
+@media (min-width: 821px) and (max-width: 1040px) {
+  fieldset.ctl-box .sliders { grid-template-columns: minmax(0, 1fr) 4.6em; gap: 4px 10px }
+  fieldset.ctl-box .sliders label { grid-column: 1 / -1; margin-top: 4px }
+}
+@media (min-width: 1180px) {
+  .lab { --lab-w: min(1480px, calc(100vw - 48px)); width: var(--lab-w); margin-left: calc((100% - var(--lab-w)) / 2); grid-template-columns: 290px minmax(0, 1fr) 290px; grid-template-rows: auto 1fr; gap: 16px 28px; align-items: start }
+  .lab-left, .lab-right { display: flex; flex-direction: column; gap: 16px; grid-row: 1 / span 2; min-width: 0 }
+  .lab-left { grid-column: 1 }
+  .lab-right { grid-column: 3 }
+  .lab-spheres { grid-column: 2; grid-row: 1 }
+  .lab-plot { grid-column: 2; grid-row: 2 }
+  .lab-right .readouts { align-self: stretch; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 12px 14px }
+  .lab-spheres .pair > div > canvas { width: 100% !important }
+  .lab-spheres canvas.sphere { max-width: 330px }
+  fieldset.ctl-box .sliders { grid-template-columns: auto minmax(0, 1fr) 4.4em; gap: 10px }
 }
 </style>
 
@@ -243,7 +311,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
           <p class="cap">The same qubit, interacting with two others</p>
         </div>
       </div>
-      <figcaption><a href="#kicked-top" data-go="kicked-top">Try it</a>: change the interaction strength in a three-qubit kicked top.</figcaption>
+      <figcaption>Left: a single isolated qubit traces a circle. Right: interacting with two others, it becomes an evolving probability cloud. <a href="#kicked-top" data-go="kicked-top">Try it</a>: change the interaction strength in a three-qubit kicked top.</figcaption>
     </figure>
   </div>
 
@@ -251,7 +319,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
     <p class="label">Selected work</p>
     <ul class="entries" style="margin-top:10px">
       <li>
-        <span class="title">State Diagnostics of Complexity in Open Quantum Systems</span>
+        <span class="title">Dynamical Complexity of Projected Ensembles: A Geometric Quantum State Approach</span>
         <span class="meta"><span class="me">K. Sah</span>, F. Anza, A. M. Jurgens, J. P. Crutchfield · arXiv:2608.09705 (2026)</span>
         <span class="links"><a href="https://arxiv.org/abs/2608.09705">arXiv</a><a href="https://github.com/Kommmi/Qaos">Code</a><a href="#kicked-top" data-go="kicked-top">Interactive simulation</a></span>
       </li>
@@ -321,6 +389,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
     <p class="label">Interactive article</p>
     <h1>A chaotic tale of the quantum kicked top</h1>
     <p class="lede">A qubit on its own traces a circle. Give it company and the circle disappears. This is the story of what replaces it.</p>
+    <div class="read-mode"><span>Read as</span><span class="seg" role="radiogroup" aria-label="Reading mode"><label><input type="radio" name="read-mode" value="one" checked>One page</label><label><input type="radio" name="read-mode" value="paged">Section by section</label></span></div>
     <ol class="toc">
       <li><button type="button" data-jump="s1">What does a qubit do when left alone?</button></li>
       <li><button type="button" data-jump="s2">What changes when it has company?</button></li>
@@ -328,12 +397,20 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
       <li><button type="button" data-jump="s4">How is the dynamical complexity quantified?</button></li>
       <li><button type="button" data-jump="s5">Can any of this be measured on hardware?</button></li>
     </ol>
+    <details class="box note">
+      <summary>Notation</summary>
+      <div>
+        <div class="ntab-wrap"><table class="ntab"><caption>The kicked top</caption><tbody><tr><td><i>N</i></td><td>Number of qubits (3 or 4)</td></tr><tr><td><i>S</i></td><td>The qubit we follow</td></tr><tr><td><i>E</i></td><td>Its environment: the other <i>N</i> − 1 qubits</td></tr><tr><td><b><i>J</i></b> = (<i>J<sub>x</sub></i>, <i>J<sub>y</sub></i>, <i>J<sub>z</sub></i>)</td><td>Collective spin, <i>J</i><sub>α</sub> = ½ ∑<sub><i>i</i></sub> σ<sub>α</sub><sup>(<i>i</i>)</sup></td></tr><tr><td><i>j</i> = <i>N</i>/2</td><td>Size of the collective spin</td></tr><tr><td><i>H</i><sub>0</sub> = ω<sub>0</sub><i>J<sub>y</sub></i></td><td>Non-interacting part: rotation about <i>y</i></td></tr><tr><td>ω<sub>0</sub> = π/2τ</td><td>Rotation rate: a quarter turn per period</td></tr><tr><td><i>H<sub>I</sub></i></td><td>Interacting part: the kick</td></tr><tr><td><i>H</i><sub>KT</sub> = <i>H</i><sub>0</sub> + <i>H<sub>I</sub></i></td><td>Kicked top Hamiltonian</td></tr><tr><td>κ</td><td>Interaction strength</td></tr><tr><td>τ</td><td>Time between kicks</td></tr><tr><td><i>n</i></td><td>Kick number</td></tr><tr><td>θ, φ</td><td>Angles of the initial state on the Bloch sphere</td></tr><tr><td>|ψ(<i>t</i>)⟩</td><td>State of an isolated qubit</td></tr></tbody></table></div>
+        <div class="ntab-wrap"><table class="ntab"><caption>The geometric quantum state</caption><tbody><tr><td>|Ψ<sub>SE</sub>(<i>t</i>)⟩</td><td>State of all the qubits</td></tr><tr><td><i>d</i><sub>S</sub> = 2, <i>d</i><sub>E</sub> = 2<sup><i>N</i>−1</sup></td><td>Dimensions of <i>S</i> and <i>E</i></td></tr><tr><td>|<i>s<sub>k</sub></i>⟩, |<i>e<sub>j</sub></i>⟩</td><td>Basis states of <i>S</i> and of <i>E</i> (computational basis)</td></tr><tr><td>ψ<sub><i>kj</i></sub>(<i>t</i>)</td><td>Amplitudes of |Ψ<sub>SE</sub>⟩ in that basis</td></tr><tr><td>λ<sub><i>j</i></sub><sup>E</sup>(<i>t</i>)</td><td>Probability of environment outcome <i>j</i></td></tr><tr><td>|χ<sub><i>j</i></sub><sup>S</sup>(<i>t</i>)⟩</td><td>State of <i>S</i> given outcome <i>j</i></td></tr><tr><td>{λ<sub><i>j</i></sub><sup>E</sup>, |χ<sub><i>j</i></sub><sup>S</sup>⟩}</td><td>Geometric quantum state: the probability cloud</td></tr><tr><td>ρ<sub>S</sub>(<i>t</i>) = Tr<sub>E</sub> |Ψ<sub>SE</sub>⟩⟨Ψ<sub>SE</sub>|</td><td>Reduced density matrix, the average of the cloud</td></tr></tbody></table></div>
+        <div class="ntab-wrap"><table class="ntab"><caption>Distances and complexity</caption><tbody><tr><td>ε</td><td>Size of the shift in θ for the nearby initial state</td></tr><tr><td><i>d</i><sub>FS</sub></td><td>Fubini–Study distance between pure states</td></tr><tr><td><i>d</i><sub>B</sub>, <i>F</i></td><td>Bures distance and fidelity between density matrices</td></tr><tr><td><i>W</i><sub>1</sub></td><td>Wasserstein distance between two clouds</td></tr><tr><td>Γ</td><td>Distinguishability measure: time-averaged relative distance between nearby clouds</td></tr></tbody></table></div>
+      </div>
+    </details>
   </div>
 
   <div class="prose" id="s1">
     <p class="label">1 · The isolated case</p>
     <h2>What does a qubit do when left alone?</h2>
-    <p>Not quiet contemplation. Put a spin in a constant field and it goes around in a circle, indefinitely. A classical spin does this, and so does a qubit.</p>
+    <p>Not quiet contemplation. Put a spin in a constant magnetic field and it goes around in a circle, indefinitely. A classical spin does this, and so does a qubit.</p>
   </div>
   <figure class="duo">
     <div class="pair">
@@ -346,7 +423,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
         <p class="cap">Quantum spin</p>
       </div>
     </div>
-    <figcaption>A classical spin and a qubit evolving under <i>H</i> = ω<sub>0</sub><i>J<sub>y</sub></i>, with |ψ<sub>S</sub>(<i>t</i>)⟩ = e<sup>−i<i>Ht</i></sup> (cos(θ/2) |0⟩ + e<sup>iφ</sup> sin(θ/2) |1⟩). The state of the classical spin is the direction it points. The state of the qubit is a wave function, a single point on the Bloch sphere that sets the odds of each measurement outcome, for example of finding it in |0⟩ or |1⟩.</figcaption>
+    <figcaption>Left: a classical spin. Right: a qubit. Both evolve under <i>H</i><sub>0</sub> = ω<sub>0</sub><i>J<sub>y</sub></i>, a constant magnetic field along <i>y</i>, and trace a circle. The state of the classical spin is the direction it points, starting at the angles (θ, φ) marked on the spheres. The state of the qubit is a wave function |ψ(<i>t</i>)⟩ = e<sup>−i<i>H</i><sub>0</sub><i>t</i></sup> (cos(θ/2) |0⟩ + e<sup>iφ</sup> sin(θ/2) |1⟩), a single point on the Bloch sphere that sets the odds of each measurement outcome, for example of finding it in |0⟩ or |1⟩.</figcaption>
   </figure>
   <div class="prose">
     <p>Without interactions the two pictures agree. Interactions are where they part ways.</p>
@@ -364,10 +441,17 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
         <p><strong>Longer answer:</strong> the kicked top has a well-studied chaotic classical counterpart and a single knob, κ, that tunes it from regular to chaotic. It has been realized with cold atoms (<a href="https://www.nature.com/articles/nature08396">Chaudhury et al., 2009</a>), in NMR (<a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.99.032219">Krithika et al., 2019</a>), and on superconducting processors (<a href="https://www.nature.com/articles/nphys3830">Neill et al., 2016</a>; <a href="https://www.nature.com/articles/s41598-024-76448-0">Anand et al., 2024</a>). Nothing below is specific to it. The same machinery applies to other Hamiltonians.</p>
       </div>
     </details>
-    <p>It is a foundational many-body model with a non-interacting part that generates rotations and an interacting part that generates twists:</p>
-    <p class="eq"><i>H</i> = <i>H</i><sub>0</sub> + <i>H<sub>I</sub></i></p>
-    <p class="eq"><i>H</i><sub>KT</sub> = (π/2τ) <i>J<sub>y</sub></i> + (κ/2<i>j</i>) <i>J<sub>z</sub></i><sup>2</sup> ∑<sub><i>n</i>∈ℤ</sub> δ(<i>t</i> − <i>n</i>τ)</p>
-    <p>Here <i>J</i> is the collective spin of the <i>N</i> qubits, with <i>j</i> = <i>N</i>/2. The first term rotates every spin by π/2 about the <i>y</i> axis in each period τ. The second kicks them once per period with an interaction of strength κ.</p>
+    <p>It is a foundational many-body model whose Hamiltonian has two parts: a non-interacting part <i>H</i><sub>0</sub> that generates rotations and an interacting part <i>H<sub>I</sub></i> that generates twists,</p>
+    <p class="eq"><i>H</i><sub>KT</sub> = <i>H</i><sub>0</sub> + <i>H<sub>I</sub></i>,</p>
+    <p class="eq"><i>H</i><sub>0</sub> = (π/2τ) <i>J<sub>y</sub></i>, &nbsp;&nbsp; <i>H<sub>I</sub></i> = (κ/2<i>j</i>) <i>J<sub>z</sub></i><sup>2</sup> ∑<sub><i>n</i>∈ℤ</sub> δ(<i>t</i> − <i>n</i>τ).</p>
+    <p>Here <b><i>J</i></b> = (<i>J<sub>x</sub></i>, <i>J<sub>y</sub></i>, <i>J<sub>z</sub></i>) is the collective spin of the <i>N</i> qubits: each component adds up the spins of the individual qubits, <i>J</i><sub>α</sub> = ½ ∑<sub><i>i</i></sub> σ<sub>α</sub><sup>(<i>i</i>)</sup>, where σ<sub>α</sub><sup>(<i>i</i>)</sup> is the Pauli operator of qubit <i>i</i>. Its size is <i>j</i> = <i>N</i>/2. <i>H</i><sub>0</sub> is the rotation from section 1, with ω<sub>0</sub> = π/2τ: it turns every spin by π/2 about the <i>y</i> axis in each period τ. <i>H<sub>I</sub></i> kicks them once per period with an interaction of strength κ.</p>
+    <details class="box note">
+      <summary>The three-qubit setup</summary>
+      <div>
+        <svg class="setup" viewBox="0 0 360 236" role="img" aria-label="Three qubits drawn as circles at the corners of a triangle: S at the top, two environment qubits E below. Lines join every pair, labelled kappa over 2j in the middle. A curved arrow on each circle marks its rotation under H zero."><line class="edge" x1="180" y1="58" x2="92" y2="178"/><line class="edge" x1="180" y1="58" x2="268" y2="178"/><line class="edge" x1="92" y1="178" x2="268" y2="178"/><circle class="s" cx="180" cy="58" r="24"/><text class="nl" x="180" y="58">S</text><path class="rot" d="M 206.8 35.5 A 35 35 0 0 0 153.2 35.5"/><path class="ah" d="M 148.7 40.9 L 151.0 31.1 L 157.9 36.9 Z"/><circle class="e" cx="92" cy="178" r="24"/><text class="nl" x="92" y="178">E</text><path class="rot" d="M 61.7 160.5 A 35 35 0 0 0 80.0 210.9"/><path class="ah" d="M 86.6 213.3 L 76.6 214.4 L 79.7 206.0 Z"/><circle class="e" cx="268" cy="178" r="24"/><text class="nl" x="268" y="178">E</text><path class="rot" d="M 280.0 210.9 A 35 35 0 0 0 298.3 160.5"/><path class="ah" d="M 294.8 154.4 L 303.2 160.0 L 295.4 164.5 Z"/><text class="lbl" x="180" y="146"><tspan font-style="italic">κ</tspan>/2<tspan font-style="italic">j</tspan></text><text class="lbl" x="226" y="24"><tspan font-style="italic">H</tspan><tspan font-size="11" dy="4">0</tspan></text><text class="lbl" x="180" y="226">every pair coupled by <tspan font-style="italic">H</tspan><tspan font-size="11" dy="4">I</tspan></text></svg>
+        <p>We follow one qubit, <i>S</i>. The other two are its environment, <i>E</i>. Each qubit rotates under <i>H</i><sub>0</sub>, and every pair interacts with the same strength κ/2<i>j</i> through <i>H<sub>I</sub></i>. With four qubits there are three environment qubits and six coupled pairs.</p>
+      </div>
+    </details>
   </div>
   <figure class="duo">
     <div class="pair">
@@ -380,7 +464,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
         <p class="cap">Three-qubit quantum kicked top</p>
       </div>
     </div>
-    <figcaption>Trajectories of the classical and quantum spin evolving under <i>H</i><sub>KT</sub> at κ = 2.5, shown after each kick. The classical panel shows the collective spin. The quantum panel shows the state of a single qubit as it interacts with the other two. The state of all the qubits is in general |Ψ<sub>SE</sub>(<i>t</i>)⟩ = ∑<sub><i>k</i>=1</sub><sup><i>d</i><sub>S</sub></sup> ∑<sub><i>j</i>=1</sub><sup><i>d</i><sub>E</sub></sup> ψ<sub><i>kj</i></sub>(<i>t</i>) |s<sub><i>k</i></sub>⟩ ⊗ |e<sub><i>j</i></sub>⟩, while the state of the qubit is ρ<sub>S</sub>(<i>t</i>) = Tr<sub>E</sub> |Ψ<sub>SE</sub>(<i>t</i>)⟩⟨Ψ<sub>SE</sub>(<i>t</i>)|.</figcaption>
+    <figcaption>Trajectories of the classical and quantum spin evolving under <i>H</i><sub>KT</sub> at κ = 2.5, shown after each kick. Left: the collective spin of the classical kicked top. Right: the state of a single qubit, S, as it interacts with the other two qubits, its environment E. The state of all the qubits is in general |Ψ<sub>SE</sub>(<i>t</i>)⟩ = ∑<sub><i>k</i>=1</sub><sup><i>d</i><sub>S</sub></sup> ∑<sub><i>j</i>=1</sub><sup><i>d</i><sub>E</sub></sup> ψ<sub><i>kj</i></sub>(<i>t</i>) |s<sub><i>k</i></sub>⟩ ⊗ |e<sub><i>j</i></sub>⟩, while the state of the qubit is ρ<sub>S</sub>(<i>t</i>) = Tr<sub>E</sub> |Ψ<sub>SE</sub>(<i>t</i>)⟩⟨Ψ<sub>SE</sub>(<i>t</i>)|.</figcaption>
   </figure>
 
   <div class="prose" id="s3">
@@ -441,7 +525,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
         <p class="cap">Classical kicked top, κ = 2.5</p>
       </div>
     </div>
-    <figcaption>Trajectories of two spins starting from nearby initial states. δ(0) and δ(<i>t</i>) are the distances between them at the start and at a later time. Left: Without interactions the distance is preserved. Right: With interactions it grows from 0.25 to 1.42 rad in five kicks, as the orange spin wanders through a chaotic region while the purple one stays on a regular orbit.</figcaption>
+    <figcaption><b>Sensitivity to initial conditions is one signature of dynamical complexity.</b> Two classical spins start a distance δ(0) apart, and δ(<i>t</i>) is their distance at a later time. Left: without interactions the distance is preserved, so there is no sensitivity. Right: with interactions it grows from 0.25 to 1.42 rad in five kicks, as the orange spin wanders through a chaotic region while the purple one stays on a regular orbit. The rate of this growth is what the Lyapunov exponent measures. Drag either sphere to rotate both.</figcaption>
   </figure>
   <div class="prose">
     <h3>Sensitivity as a measure of quantum complexity</h3>
@@ -487,23 +571,45 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
       </div>
       <p class="plot-cap" style="text-align:center">Dot area is the probability of the environment outcome. Triangles fade toward the centre of the sphere. Drag either sphere to rotate both.</p>
     </div>
-    <div class="lab-side">
-      <div class="row">
+    <div class="lab-left">
+      <fieldset class="ctl-box">
+        <legend>1 · Model</legend>
+        <details class="try">
+          <summary>Try these (3)</summary>
+          <ol>
+            <li><b>κ = 0, no interactions.</b> Each cloud collapses to a single dot and both curves stay at zero: a rigid rotation never changes the distance between two states.</li>
+            <li><b>κ = 0.5 weak, κ = 2.5 strong interactions.</b> Compare the two curves. At κ = 1 or more the Bures distance generally shrinks as both density matrices sink toward the centre, while the distance between the clouds grows.</li>
+            <li><b>3 or 4 qubits.</b> Keep κ and the starting state fixed, switch between 3 and 4 qubits, and compare the trails after a few hundred kicks to see the increase in dynamical complexity.</li>
+          </ol>
+        </details>
         <span class="seg" role="radiogroup" aria-label="Number of qubits">
           <label><input type="radio" name="sim-n" id="sim-n3" value="3" checked>3 qubits</label>
           <label><input type="radio" name="sim-n" id="sim-n4" value="4">4 qubits</label>
         </span>
-        <button class="primary" id="sim-play" type="button">Pause</button>
-        <button id="sim-step" type="button">Step</button>
-        <button id="sim-reset" type="button">Restart</button>
-      </div>
-      <div class="sliders">
-        <label for="sim-speed">Speed<small>kicks per second</small></label>
-        <input type="range" id="sim-speed" min="0.25" max="20" step="0.25" value="1.25">
-        <output id="out-speed" for="sim-speed"></output>
+        <div class="sliders">
         <label for="sim-kappa">κ<small>interaction</small></label>
         <input type="range" id="sim-kappa" min="0" max="6" step="0.05" value="2.5">
         <output id="out-kappa" for="sim-kappa"></output>
+        </div>
+        <div class="row">
+          <span class="muted" style="font-size:0.8rem">Jump to κ =</span>
+          <button class="chip" type="button" data-kappa="0">0</button>
+          <button class="chip" type="button" data-kappa="0.5">0.5</button>
+          <button class="chip" type="button" data-kappa="1">1</button>
+          <button class="chip" type="button" data-kappa="1.5">1.5</button>
+          <button class="chip" type="button" data-kappa="2.5">2.5</button>
+        </div>
+      </fieldset>
+      <fieldset class="ctl-box">
+        <legend>2 · Prepare initial state</legend>
+        <details class="try">
+          <summary>Try these (2)</summary>
+          <ol>
+            <li><b>(θ, φ) = (0.5π, 0.5π).</b> This state points along +y, the axis H₀ rotates about, so it is an eigenstate of the non-interacting Hamiltonian: at κ = 0 it does not move. At κ = 0.5 both curves stay close to zero.</li>
+            <li><b>(θ, φ) = (0.5π, π) or (0, 0).</b> These start a quarter turn away from the eigenstate. At κ = 0.5 the cloud curve rises and the Bures curve falls clearly. At κ = 2.5 dynamical complexity is large for all three starting states.</li>
+          </ol>
+        </details>
+        <div class="sliders">
         <label for="sim-theta">θ<small>polar angle</small></label>
         <input type="range" id="sim-theta" min="0" max="3.1416" step="0.01" value="2.07">
         <output id="out-theta" for="sim-theta"></output>
@@ -513,49 +619,62 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
         <label for="sim-eps">ε<small>perturbation</small></label>
         <input type="range" id="sim-eps" min="0.01" max="0.5" step="0.01" value="0.2">
         <output id="out-eps" for="sim-eps"></output>
-      </div>
-      <div class="row">
-        <span class="muted" style="font-size:0.8rem">Jump to κ =</span>
-        <button class="chip" type="button" data-kappa="0">0</button>
-        <button class="chip" type="button" data-kappa="0.5">0.5</button>
-        <button class="chip" type="button" data-kappa="1">1</button>
-        <button class="chip" type="button" data-kappa="1.5">1.5</button>
-        <button class="chip" type="button" data-kappa="2.5">2.5</button>
-      </div>
-      <fieldset class="trailset">
-        <legend>Trails</legend>
+        </div>
+        <div class="row">
+          <button id="sim-prepare" type="button">Prepare initial state</button>
+          <span class="muted" style="font-size:0.8rem">Shows both starting states and pauses.</span>
+        </div>
+      </fieldset>
+    </div>
+    <div class="lab-right">
+      <fieldset class="ctl-box">
+        <legend>3 · Run and display</legend>
+        <details class="try">
+          <summary>Try this</summary>
+          <ol>
+            <li><b>Trails at κ = 0.</b> With trails on, the qubit visits only four points, because four quarter turns bring it back to the start. Raise κ and let it run.</li>
+          </ol>
+        </details>
+        <div class="row">
+          <button class="primary" id="sim-play" type="button">Pause</button>
+          <button id="sim-step" type="button">Step</button>
+          <button id="sim-reset" type="button">Restart</button>
+          <span class="kick-ct">Kick <b id="ro-n2">0</b></span>
+        </div>
+        <div class="sliders">
+        <label for="sim-speed">Speed<small>kicks per second</small></label>
+        <input type="range" id="sim-speed" min="0.25" max="20" step="0.25" value="1.25">
+        <output id="out-speed" for="sim-speed"></output>
+        </div>
+        <p class="ctl-sub">Trails</p>
         <div class="checks">
           <label><input type="checkbox" id="t-ref-cloud" checked>Reference cloud</label>
           <label><input type="checkbox" id="t-pert-cloud" checked>Perturbed cloud</label>
           <label><input type="checkbox" id="t-ref-rho" checked>Reference density matrix</label>
           <label><input type="checkbox" id="t-pert-rho" checked>Perturbed density matrix</label>
         </div>
+        <p class="sim-status" id="sim-status" aria-live="polite"></p>
       </fieldset>
-    </div>
-    <div class="lab-out">
       <dl class="readouts">
         <div><dt>Kick</dt><dd id="ro-n">0</dd></div>
         <div><dt><i>W</i><sub>1</sub> (rad)</dt><dd id="ro-w">–</dd></div>
         <div><dt>Bures <i>d</i><sub>B</sub></dt><dd id="ro-b">–</dd></div>
         <div><dt>Bloch length |<b>r</b>|</dt><dd id="ro-r">–</dd></div>
       </dl>
-      <div>
+    </div>
+    <div class="lab-plot">
         <canvas class="plot" id="sim-plot" aria-label="Plot of the log distance ratios between the reference and perturbed qubit after each kick, for the Wasserstein distance between clouds and the Bures distance between density matrices"></canvas>
-        <p class="plot-cap">ln <i>d</i>(<i>n</i>)/<i>d</i>(0) after each kick, for this one pair of starting states: the Wasserstein distance between the clouds in purple, and the Bures distance between the density matrices in grey.</p>
-      </div>
+        <p class="plot-cap">ln <i>d</i>(<i>n</i>)/<i>d</i>(0) after each kick, for this one pair of starting states: the Wasserstein distance between the clouds in purple (dot), and the Bures distance between the density matrices in grey (triangle).</p>
     </div>
   </div>
 
   <div class="prose">
-    <p class="tryit">Set κ to 0. Each cloud collapses to a single dot and both curves stay at zero: a rigid rotation never changes the distance between two states.</p>
-    <p class="tryit">Now pick any κ above zero and compare the two curves. The Bures distance generally shrinks as both density matrices sink toward the centre, while the distance between the clouds grows. The density matrix forgets what the cloud remembers.</p>
+    <p>Away from weak coupling, the two curves usually move in opposite directions: the Bures distance shrinks while the distance between the clouds grows. The density matrix forgets what the cloud remembers.</p>
     <p>The plot follows a single pair of starting states. Γ in the paper averages over many random perturbations, so use the notebooks for values of Γ.</p>
     <h3>Exploration</h3>
     <p>Sensitivity is local and short-term. The second question is global: over a long time, how much of the sphere does the cloud visit? The state-space coverage index answers by comparing the visited region with a uniform covering of the sphere. A related question in the projected ensemble literature is whether the cloud itself becomes uniform over the sphere, including in systems with symmetries (<a href="https://arxiv.org/abs/2402.08949">Varikuti &amp; Bandyopadhyay</a>).</p>
-    <p class="tryit">Turn on trails. At κ = 0 the qubit visits only four points, because four quarter turns bring it back to the start. Raise κ and let it run.</p>
     <h3>What shapes complexity</h3>
     <p>Interaction strength, environment size and parity symmetry all leave their mark. Both measures generally grow with κ. Three qubits form a half-integer spin and four an integer spin, and in the paper integer-spin systems often show more sensitivity and coverage than half-integer ones.</p>
-    <p class="tryit">Keep κ and the starting state fixed, switch between 3 and 4 qubits, and compare the trails after a few hundred kicks.</p>
   </div>
 
   <div class="prose" id="s5">
@@ -620,7 +739,7 @@ footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
     <p class="label">Papers and preprints</p>
     <ul class="entries" style="margin-top:10px">
       <li>
-        <span class="title">State Diagnostics of Complexity in Open Quantum Systems</span>
+        <span class="title">Dynamical Complexity of Projected Ensembles: A Geometric Quantum State Approach</span>
         <span class="meta"><span class="me">K. Sah</span>, F. Anza, A. M. Jurgens, and J. P. Crutchfield · arXiv:2608.09705 [quant-ph] (2026)</span>
         <span class="links"><a href="https://arxiv.org/abs/2608.09705">arXiv</a><a href="https://github.com/Kommmi/Qaos">Code</a><a href="#kicked-top" data-go="kicked-top">Interactive simulation</a></span>
       </li>
@@ -983,7 +1102,7 @@ var QKT = (function () {
         [[gb.mean, col.pert], [ga.mean, col.ref]].forEach(function (pr) { var m = pr[0], q = P(m.x, m.y, m.z), ts = 7.5 * scale;
           ctx.globalAlpha = 0.5; ctx.strokeStyle = pr[1]; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(q.x, q.y); ctx.stroke();
           ctx.globalAlpha = 1; tri(q.x, q.y, ts); ctx.fillStyle = pr[1]; ctx.fill(); ctx.strokeStyle = col.surface; ctx.lineWidth = 1; ctx.stroke(); });
-        var bw = Math.min(70, w * 0.22), bx = 8, by = h - 14;
+        var bw = Math.max(80, Math.min(90, w * 0.28)), bx = 8, by = h - 14;
         for (var gi = 0; gi <= 4; gi++) { var gr = gi / 4; ctx.globalAlpha = 0.12 + 0.88 * gr * gr * gr; ctx.fillStyle = col.ink; ctx.fillRect(bx + gi * bw / 5, by, bw / 5 + 0.5, 5); }
         ctx.globalAlpha = 1; ctx.fillStyle = col.muted; ctx.font = '10px "IBM Plex Sans", sans-serif'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left'; ctx.fillText('centre', bx, by - 2); ctx.textAlign = 'right'; ctx.fillText('surface', bx + bw, by - 2);
         circles(true);
@@ -992,7 +1111,7 @@ var QKT = (function () {
     circles(false); trails(false); dots(gb, col.pert, false); dots(gaD, col[this.color || 'ref'], false);
     if (this.show.meanTrail) { var MT = this.mtrail; ctx.fillStyle = col.ref; for (var mi = 0; mi < MT.length; mi += 3) { var mq = P(MT[mi], MT[mi + 1], MT[mi + 2]), rr = Math.sqrt(MT[mi] * MT[mi] + MT[mi + 1] * MT[mi + 1] + MT[mi + 2] * MT[mi + 2]);
         ctx.globalAlpha = 0.12 + 0.88 * rr * rr * rr; ctx.beginPath(); ctx.moveTo(mq.x, mq.y - 3.4); ctx.lineTo(mq.x + 3, mq.y + 1.9); ctx.lineTo(mq.x - 3, mq.y + 1.9); ctx.closePath(); ctx.fill(); }
-      var bw = Math.min(70, w * 0.22), bx = 8, by = h - 14, grad = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+      var bw = Math.max(80, Math.min(90, w * 0.28)), bx = 8, by = h - 14, grad = ctx.createLinearGradient(bx, 0, bx + bw, 0);
       ctx.globalAlpha = 1; for (var gi = 0; gi <= 4; gi++) { var gr = gi / 4; ctx.globalAlpha = 0.12 + 0.88 * gr * gr * gr; ctx.fillStyle = col.ref; ctx.fillRect(bx + gi * bw / 5, by, bw / 5 + 0.5, 5); }
       ctx.globalAlpha = 1; ctx.fillStyle = col.muted; ctx.font = '10px "IBM Plex Sans", sans-serif'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left'; ctx.fillText('centre', bx, by - 2); ctx.textAlign = 'right'; ctx.fillText('surface', bx + bw, by - 2); }
     if (this.show.mean) { var m = ga.mean, q = P(m.x, m.y, m.z), s = 5 * scale;
@@ -1004,6 +1123,23 @@ var QKT = (function () {
     }
     if (this.labels) { ctx.globalAlpha = 1; ctx.fillStyle = col.muted; ctx.font = '12px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       (this.labelSet || [[0, 0, 1.14, '|0⟩'], [0, 0, -1.14, '|1⟩'], [1.14, 0, 0, 'x'], [0, 1.14, 0, 'y']]).forEach(function (L) { var q = P(L[0], L[1], L[2]); ctx.fillText(L[3], q.x, q.y); }); }
+    if (this.angles) {
+      /* Starting direction (θ, φ): θ from the z axis, φ around it from the x axis. */
+      var th = this.p.theta, ph = this.p.phi, ux = Math.cos(ph), uy = Math.sin(ph), sn = Math.sin(th), cs = Math.cos(th);
+      var n0 = [sn * ux, sn * uy, cs], O = P(0, 0, 0);
+      var line = function (a, b, dash) { var qa = P(a[0], a[1], a[2]), qb = P(b[0], b[1], b[2]); ctx.setLineDash(dash ? [3, 3] : []); ctx.beginPath(); ctx.moveTo(qa.x, qa.y); ctx.lineTo(qb.x, qb.y); ctx.stroke(); };
+      var arc = function (f, a0, a1) { ctx.setLineDash([]); ctx.beginPath(); for (var i = 0; i <= 40; i++) { var v = f(a0 + (a1 - a0) * i / 40), q = P(v[0], v[1], v[2]); if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); } ctx.stroke(); };
+      var fth = function (r) { return function (s) { return [r * Math.sin(s) * ux, r * Math.sin(s) * uy, r * Math.cos(s)]; }; };
+      var fph = function (r) { return function (s) { return [r * Math.cos(s), r * Math.sin(s), 0]; }; };
+      ctx.save(); ctx.globalAlpha = 0.75; ctx.strokeStyle = col.muted; ctx.lineWidth = 1;
+      line([0, 0, 0], [0, 0, 1], true); line([0, 0, 0], [1, 0, 0], true); line([0, 0, 0], [sn * ux, sn * uy, 0], true); line([sn * ux, sn * uy, 0], n0, true);
+      ctx.globalAlpha = 0.9; ctx.strokeStyle = col.ink; line([0, 0, 0], n0, false);
+      ctx.strokeStyle = col.ref; ctx.lineWidth = 1.5; arc(fth(0.3), 0, th); arc(fph(0.3), 0, ph);
+      var q0 = P(n0[0], n0[1], n0[2]); ctx.setLineDash([]); ctx.lineWidth = 1.4; ctx.strokeStyle = col.ink; ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.arc(q0.x, q0.y, 6, 0, 2 * Math.PI); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = col.ref; ctx.font = 'italic 16px "STIX Two Text", "Times New Roman", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      var lt = P.apply(null, fth(0.45)(th / 2)), lp = P.apply(null, fph(0.47)(ph / 2)); ctx.fillText('θ', lt.x, lt.y); ctx.fillText('φ', lp.x, lp.y);
+      ctx.restore();
+    }
     if (this.pair) {
       var T2 = this.trail2; ctx.fillStyle = col.pert;
       for (var i2 = 0; i2 < T2.length; i2 += 3) { var q2 = P(T2[i2], T2[i2 + 1], T2[i2 + 2]); ctx.globalAlpha = q2.d >= 0 ? 0.5 : 0.15; ctx.fillRect(q2.x - 1.1, q2.y - 1.1, 2.2, 2.2); }
@@ -1037,9 +1173,39 @@ var QKT = (function () {
   });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-jump]'); if (!b) return;
+    if (articlePager && articlePager.paged()) { articlePager.show(+b.getAttribute('data-jump').slice(1), true); return; }
     var el = document.getElementById(b.getAttribute('data-jump')); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
   window.addEventListener('hashchange', function () { go(location.hash.slice(1), true); });
+
+  /* ---------- article: one page, or section by section ---------- */
+  var articlePager = (function () {
+    var art = views['kicked-top']; if (!art) return null;
+    var kids = [].slice.call(art.children), pg = 0, page = 1, paged = false, N = 5;
+    kids.forEach(function (el) { var m = /^s(\d)$/.exec(el.id || ''); if (m) pg = +m[1]; el.setAttribute('data-page', pg); });
+    var tocBtns = [].slice.call(art.querySelectorAll('.toc [data-jump]')), titles = tocBtns.map(function (b) { return b.textContent; });
+    var pager = document.createElement('nav'); pager.className = 'pager'; pager.setAttribute('aria-label', 'Article sections'); art.appendChild(pager);
+    function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+    function render(scroll) {
+      art.classList.toggle('paged', paged);
+      kids.forEach(function (el) { var p = +el.getAttribute('data-page'); el.classList.toggle('off', paged && p !== 0 && p !== page); });
+      tocBtns.forEach(function (b, i) { if (paged && i + 1 === page) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      pager.innerHTML = !paged ? '' :
+        (page > 1 ? '<button type="button" class="prev" data-page-go="' + (page - 1) + '"><small>← Previous</small><span>' + esc(titles[page - 2]) + '</span></button>' : '<span></span>') +
+        '<span class="pos">Section ' + page + ' of ' + N + '</span>' +
+        (page < N ? '<button type="button" class="next" data-page-go="' + (page + 1) + '"><small>Next →</small><span>' + esc(titles[page]) + '</span></button>' : '<span></span>');
+      (sims || []).forEach(function (s) { s.dirty = true; }); (stills || []).forEach(function (f) { f.dirty = true; }); plotDirty = true;
+      if (scroll) { var top = document.getElementById('s' + page); if (top) top.scrollIntoView({ block: 'start' }); }
+    }
+    function nearest() { var best = 1; for (var i = 1; i <= N; i++) { var el = document.getElementById('s' + i); if (el && el.getBoundingClientRect().top < 160) best = i; } return best; }
+    pager.addEventListener('click', function (e) { var b = e.target.closest('[data-page-go]'); if (!b) return; page = +b.getAttribute('data-page-go'); render(true); });
+    var radios = [].slice.call(art.querySelectorAll('input[name="read-mode"]'));
+    radios.forEach(function (r) { r.addEventListener('change', function () { if (!r.checked) return; var want = r.value === 'paged';
+      if (want && !paged) page = nearest(); paged = want; try { localStorage.setItem('kt-read', r.value); } catch (err) {} render(false); }); });
+    try { if (localStorage.getItem('kt-read') === 'paged') { paged = true; radios.forEach(function (r) { r.checked = r.value === 'paged'; }); } } catch (err) {}
+    render(false);
+    return { paged: function () { return paged; }, show: function (n, scroll) { page = Math.max(1, Math.min(N, n)); render(scroll); } };
+  })();
 
   /* ---------- instances ---------- */
   var sims = [], plotDirty = true;
@@ -1052,14 +1218,15 @@ var QKT = (function () {
   var labRho = new Sim(document.getElementById('sim-rho'), { view: 'kicked-top', isLab: true, src: lab, show: { trails: true, pert: true, mean: false },
     labShow: { view: 'rho', tRefCloud: true, tPertCloud: true, tRefRho: true, tPertRho: true } });
   labRho.playing = false; lab.mirror = labRho;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { lab.boxVisible = e[e.length - 1].isIntersecting; }).observe(document.getElementById('lab'));
   var k1 = function () { return { N: 3, kappa: 2.5, theta: Math.PI / 2 + 0.15, phi: Math.PI / 2 + 0.22, eps: 0.2 }; };
   var figRho = new Sim(document.getElementById('fig-rho'), { labels: false, view: 'kicked-top', p: k1(), show: { trails: false, pert: false, mean: true, meanTrail: true, dots: false } });
   var figCloud = new Sim(document.getElementById('fig-cloud'), { labels: false, view: 'kicked-top', p: k1(), show: { trails: true, pert: false, mean: false } });
   var spin = function () { return { N: 1, kappa: 0, theta: Math.PI / 2 + 0.5, phi: Math.PI / 2, eps: 0.2 }; };
   var one = { trails: true, pert: false, mean: false };
-  var figClassical = new Sim(document.getElementById('fig-classical'), { view: 'kicked-top', p: spin(), show: one, angle: 2 * Math.PI / 72, period: 60, trailMax: 216, color: 'ink', dotScale: 0.4,
+  var figClassical = new Sim(document.getElementById('fig-classical'), { view: 'kicked-top', p: spin(), show: one, angle: 2 * Math.PI / 72, period: 60, trailMax: 216, color: 'ink', dotScale: 0.4, angles: true, yaw: -2.49,
     labelSet: [[0, 0, 1.16, 'Jz'], [1.16, 0, 0, 'Jx'], [0, 1.16, 0, 'Jy']] });
-  var figQuantum = new Sim(document.getElementById('fig-quantum'), { view: 'kicked-top', p: spin(), show: one, angle: 2 * Math.PI / 72, period: 60, trailMax: 216 });
+  var figQuantum = new Sim(document.getElementById('fig-quantum'), { view: 'kicked-top', p: spin(), show: one, angle: 2 * Math.PI / 72, period: 60, trailMax: 216, angles: true, yaw: -2.49 });
   var figCkt = new Sim(document.getElementById('fig-ckt'), { view: 'kicked-top', classical: true, noTween: true, p: k1(), show: one, color: 'ink', dotScale: 0.4, period: 500,
     labelSet: [[0, 0, 1.16, 'Jz'], [1.16, 0, 0, 'Jx'], [0, 1.16, 0, 'Jy']] });
   var figQkt = new Sim(document.getElementById('fig-qkt'), { view: 'kicked-top', noTween: true, p: k1(), period: 500, loopAfter: 500, show: { trails: false, pert: false, mean: true, meanTrail: true, dots: false } });
@@ -1089,7 +1256,7 @@ var QKT = (function () {
       var ctx = canvas.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      var cx = w / 2, cy = h / 2 - 6, R = Math.min(w, h) * 0.4, cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var cx = w / 2, cy = h / 2 - 6, R = Math.min(w, h) * 0.4, cyw = Math.cos(sepView.yaw), syw = Math.sin(sepView.yaw), cp = Math.cos(sepView.pitch), sp = Math.sin(sepView.pitch);
       function P(p) { var x1 = p[0] * cyw - p[1] * syw, y1 = p[0] * syw + p[1] * cyw, y2 = y1 * cp - p[2] * sp, z2 = y1 * sp + p[2] * cp; return { x: cx + R * x1, y: cy - R * z2, d: -y2 }; }
       ctx.globalAlpha = 1; ctx.fillStyle = col.sphere; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill(); ctx.strokeStyle = col.line; ctx.lineWidth = 1; ctx.stroke();
       for (var g = 0; g < 3; g++) { for (var front = 0; front < 2; front++) { ctx.strokeStyle = col.muted; ctx.globalAlpha = front ? 0.4 : 0.14; ctx.beginPath(); var prev = null;
@@ -1119,8 +1286,16 @@ var QKT = (function () {
       ctx.font = '11px "IBM Plex Mono", ui-monospace, monospace'; ctx.textBaseline = 'bottom';
       ctx.fillText('δ(0) = ' + dist(a0, b0).toFixed(2) + ' rad   δ(t) = ' + dist(aT, bT).toFixed(2) + ' rad', cx, h - 2);
       this.dirty = false; } };
+    var drag = null; canvas.tabIndex = 0;
+    function turn(dy, dp) { sepView.yaw += dy; sepView.pitch = Math.max(-1.45, Math.min(1.45, sepView.pitch + dp)); stills.forEach(function (f) { f.dirty = true; }); }
+    canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY }; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} canvas.style.cursor = 'grabbing'; });
+    canvas.addEventListener('pointermove', function (e) { if (!drag) return; turn((e.clientX - drag.x) * 0.01, (e.clientY - drag.y) * 0.01); drag = { x: e.clientX, y: e.clientY }; });
+    function end() { drag = null; canvas.style.cursor = 'grab'; }
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[e.key]; if (!d) return; e.preventDefault(); turn(d[0], d[1]); });
     return fig;
   }
+  var sepView = { yaw: -2.3, pitch: 0.1 };
   var stills = [sepFigure(document.getElementById('fig-sep-0'), 0), sepFigure(document.getElementById('fig-sep-k'), 2.5)];
   var $ = function (id) { return document.getElementById(id); };
   var ctl = { kappa: $('sim-kappa'), theta: $('sim-theta'), phi: $('sim-phi'), eps: $('sim-eps') };
@@ -1131,7 +1306,7 @@ var QKT = (function () {
   }
   function readouts() {
     var W = lab.W, B = lab.B;
-    $('ro-n').textContent = lab.n; $('ro-w').textContent = W[W.length - 1].toFixed(3); $('ro-b').textContent = B[B.length - 1].toFixed(3);
+    $('ro-n').textContent = lab.n; $('ro-n2').textContent = lab.n; $('ro-w').textContent = W[W.length - 1].toFixed(3); $('ro-b').textContent = B[B.length - 1].toFixed(3);
     var m = lab.mean; $('ro-r').textContent = Math.sqrt(m.x * m.x + m.y * m.y + m.z * m.z).toFixed(3);
     plotDirty = true;
   }
@@ -1140,13 +1315,17 @@ var QKT = (function () {
     lab.p.kappa = +ctl.kappa.value; lab.p.theta = +ctl.theta.value; lab.p.phi = +ctl.phi.value; lab.p.eps = +ctl.eps.value;
     lab.p.N = $('sim-n4').checked ? 4 : 3; syncOutputs(); lab.reset();
   }
-  ['kappa', 'theta', 'phi', 'eps'].forEach(function (k) { ctl[k].addEventListener('input', apply); });
-  $('sim-n3').addEventListener('change', apply); $('sim-n4').addEventListener('change', apply);
-  document.querySelectorAll('[data-kappa]').forEach(function (b) { b.addEventListener('click', function () { ctl.kappa.value = b.getAttribute('data-kappa'); apply(); }); });
+  function status(msg) { $('sim-status').textContent = msg || ''; }
+  function prepare() { apply(); lab.playing = false; playLabel(); status('Initial states prepared. Press Play to evolve them.'); }
+  ['theta', 'phi', 'eps'].forEach(function (k) { ctl[k].addEventListener('input', prepare); });
+  ctl.kappa.addEventListener('input', function () { apply(); status(''); });
+  $('sim-n3').addEventListener('change', function () { apply(); status(''); }); $('sim-n4').addEventListener('change', function () { apply(); status(''); });
+  document.querySelectorAll('[data-kappa]').forEach(function (b) { b.addEventListener('click', function () { ctl.kappa.value = b.getAttribute('data-kappa'); apply(); status(''); }); });
+  $('sim-prepare').addEventListener('click', prepare);
   function playLabel() { $('sim-play').textContent = lab.playing ? 'Pause' : 'Play'; }
-  $('sim-play').addEventListener('click', function () { lab.playing = !lab.playing; playLabel(); });
-  $('sim-step').addEventListener('click', function () { lab.playing = false; playLabel(); lab.step(); });
-  $('sim-reset').addEventListener('click', function () { lab.reset(); });
+  $('sim-play').addEventListener('click', function () { lab.playing = !lab.playing; playLabel(); status(''); });
+  $('sim-step').addEventListener('click', function () { lab.playing = false; playLabel(); lab.step(); status(''); });
+  $('sim-reset').addEventListener('click', function () { lab.reset(); status(''); });
   function setSpeed() { var v = +$('sim-speed').value; lab.period = 1000 / v; $('out-speed').textContent = (v < 10 ? v.toFixed(2) : v.toFixed(1)) + '/s'; }
   $('sim-speed').addEventListener('input', setSpeed);
   var trailBoxes = [['t-ref-cloud', 'tRefCloud'], ['t-pert-cloud', 'tPertCloud'], ['t-ref-rho', 'tRefRho'], ['t-pert-rho', 'tPertRho']];
@@ -1178,11 +1357,14 @@ var QKT = (function () {
     function line(ys, color) { ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.beginPath(); var pen = false;
       for (var k = 0; k < ys.length; k++) { if (ys[k] === null) { pen = false; continue; } var x = X(n0 + k), y = Y(ys[k]); if (pen) ctx.lineTo(x, y); else ctx.moveTo(x, y); pen = true; }
       ctx.stroke();
-      if (ys.length && ys[ys.length - 1] !== null) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(X(n0 + ys.length - 1), Y(ys[ys.length - 1]), 3, 0, 2 * Math.PI); ctx.fill(); } }
-    line(yb, col.muted); line(yw, col.ref);
-    ctx.font = '11px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillStyle = col.ref; ctx.fillText('Wasserstein (clouds)', L + 6, T + 2);
-    ctx.fillStyle = col.muted; ctx.fillText('Bures (density matrices)', L + 6, T + 16);
+      if (ys.length && ys[ys.length - 1] !== null) mark(tri, color, X(n0 + ys.length - 1), Y(ys[ys.length - 1])); }
+    function mark(isTri, color, x, y) { ctx.fillStyle = color; ctx.beginPath();
+      if (isTri) { ctx.moveTo(x, y - 4.5); ctx.lineTo(x + 4.2, y + 3); ctx.lineTo(x - 4.2, y + 3); ctx.closePath(); } else ctx.arc(x, y, 3.2, 0, 2 * Math.PI);
+      ctx.fill(); }
+    var tri = true; line(yb, col.muted); tri = false; line(yw, col.ref);
+    ctx.font = '11px "IBM Plex Sans", sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    mark(false, col.ref, L + 11, T + 9); ctx.fillStyle = col.ref; ctx.fillText('Wasserstein (clouds)', L + 20, T + 9);
+    mark(true, col.muted, L + 11, T + 24); ctx.fillStyle = col.muted; ctx.fillText('Bures (density matrices)', L + 20, T + 24);
     plotDirty = false;
   }
 
@@ -1190,7 +1372,7 @@ var QKT = (function () {
   var last = performance.now();
   function frame(t) {
     var dt = Math.min(100, t - last); last = t;
-    for (var i = 0; i < sims.length; i++) { var s = sims[i]; if (s.view !== current) continue; if (s.visible !== false || (s.mirror && s.mirror.visible !== false)) s.advance(dt); if (s.mirror && s.dirty) s.mirror.dirty = true; if (s.dirty) s.draw(); }
+    for (var i = 0; i < sims.length; i++) { var s = sims[i]; if (s.view !== current) continue; if (s.visible !== false || s.boxVisible || (s.mirror && s.mirror.visible !== false)) s.advance(dt); if (s.mirror && s.dirty) s.mirror.dirty = true; if (s.dirty) s.draw(); }
     if (current === 'kicked-top' && plotDirty) drawPlot();
     if (current === 'kicked-top') stills.forEach(function (f) { if (f.dirty) f.draw(); });
     requestAnimationFrame(frame);
